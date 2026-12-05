@@ -167,7 +167,7 @@ header.strip p,header.strip *{color:inherit}header.strip p{color:#b4bccb!importa
 
 <div class="bar"><input type="search" id="qs" placeholder="Search question or number" aria-label="Search questions"><label><input type="checkbox" id="anc"> Anchors only</label><label><input type="checkbox" id="hid"> Hide tricks</label><label><input type="checkbox" id="mis"> Show other topics</label><button class="xb" id="exa">Expand all</button><button class="xb" id="cla">Collapse all</button><div class="meter"><i><b id="mb"></b></i><span id="mt"></span></div></div>
 
-<div class="app"><nav class="rail" id="rail" aria-label="Patterns"></nav><main id="pats"></main><aside class="reader" id="reader" aria-label="Explanation"></aside></div>
+<div class="app"><main id="pats"></main></div>
 <section class="band" id="doubts">
 <details class="dbt"><summary><h2 style="display:inline"><span class="tag">FAQ</span>Doubts: the questions everyone gets stuck on</h2></summary>
 <div class="dq">
@@ -352,7 +352,7 @@ function readerHTML(){const q=Q.find(q=>q.n===cur);if(!q||!q.x)return'';const li
  <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'on':''}" data-tab="${k}">${l}${k==='walk'&&q.x.tb?' ▦':''}</button>`).join('')}</div></div><div class="rb">${body(q)}</div>`}
 function drawReader(){const r=document.getElementById('reader');
  document.body.classList.toggle('rd',cur!==null&&wide());
- r.innerHTML=cur!==null&&wide()?readerHTML():'';
+ if(r)r.innerHTML=cur!==null&&wide()?readerHTML():'';
  const inl=document.getElementById('inl');if(inl)inl.innerHTML=cur!==null&&!wide()?`<div class="reader">${readerHTML()}</div>`:''}
 function render(){
  const s=document.getElementById('qs').value.trim(),a=document.getElementById('anc').checked,m=document.getElementById('mis').checked;
@@ -369,14 +369,14 @@ function render(){
   <p><span class="k">Spot it: </span>${esc(p.cue)}</p><p><span class="k">Core idea: </span>${esc(p.idea)}</p><p><span class="k">Variations: </span>${esc(p.tw)}</p><p class="also"><span class="k">Also study (not in your sheet): </span>${esc(p.also)}</p>
   <details class="tpl"><summary>Template code (C++)</summary><div class="code"><button class="cp" data-c="${esc(p.code)}">Copy</button><pre>${esc(p.code)}</pre></div></details>`:`<p>${esc(p.note)}</p>`}
   <table class="q"><thead><tr><th>Done</th><th>Question</th><th>Level</th><th>Trick</th><th>Explain</th></tr></thead><tbody>${qs.map(q=>`<tr class="${done[q.n]?'done':''} ${q.n===cur?'cur':''}"><td class="c"><input type="checkbox" data-n="${q.n}" ${done[q.n]?'checked':''} aria-label="Mark ${q.n} done"></td><td class="t">${q.a?'<span class="st" title="Anchor">★ </span>':''}<a href="${esc(q.l)}" target="_blank" rel="noopener">${q.n}. ${esc(q.t)}</a></td><td class="d d${q.d}">${D[q.d]}</td><td class="tr">${esc(q.k)}</td><td class="x">${q.x?`<button class="xb ${q.n===cur?'on':''}" data-x="${q.n}" aria-pressed="${q.n===cur}">${q.n===cur?'Close':'Explain'}</button>`:`<span class="soon">${q.p==='Z'?'Other topic':'Not yet'}</span>`}</td></tr>${q.n===cur&&!wide()?'<tr class="exr"><td colspan="5" id="inl"></td></tr>':''}`).join('')}</tbody></table></div></details>`}
- document.getElementById('rail').innerHTML=rail;document.getElementById('pats').innerHTML=main;
+ document.getElementById('pats').innerHTML=main;
  const vis=Q.filter(q=>q.p!=='Z'),n=vis.filter(q=>done[q.n]).length;
  document.getElementById('mb').style.width=(100*n/vis.length).toFixed(1)+'%';
  document.getElementById('mt').textContent=`${n} / ${vis.length} done`;
  drawReader();spy()}
 function stopT(){if(timer){clearInterval(timer);timer=null}}
 function openQ(n){stopT();cur=n;step=0;render();const row=document.querySelector(`[data-x="${n}"]`);if(row&&wide())row.closest('tr').scrollIntoView({block:'nearest'})}
-let io=null;function spy(){if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.rail button.act').forEach(b=>b.classList.remove('act'));const b=document.getElementById('r-'+e.target.dataset.p);if(b)b.classList.add('act')}},{rootMargin:'-70px 0px -70% 0px'});document.querySelectorAll('.pat').forEach(d=>io.observe(d))}
+let io=null;function spy(){return;if(io)io.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.rail button.act').forEach(b=>b.classList.remove('act'));const b=document.getElementById('r-'+e.target.dataset.p);if(b)b.classList.add('act')}},{rootMargin:'-70px 0px -70% 0px'});document.querySelectorAll('.pat').forEach(d=>io.observe(d))}
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.n){t.checked?done[t.dataset.n]=1:delete done[t.dataset.n];SS('dpdone',done);render()}
  else if(t.id==='hid')document.body.classList.toggle('hidden-tricks',t.checked);
