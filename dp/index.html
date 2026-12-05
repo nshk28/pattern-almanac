@@ -128,6 +128,8 @@ tr.exr .reader{display:block;position:static;max-height:none;border:0;border-rad
 }
 @media(max-width:640px){.q td.t{width:auto}.q thead{display:none}.q tr{display:grid;grid-template-columns:36px 1fr;padding:6px 0}.q td{border:0;padding:3px 6px}.q td.d,.q td.tr,.q td.x{grid-column:2;width:auto}.q tr.exr{display:block}.q tr.exr>td{display:block}}
 html{scroll-padding-top:70px}
+.app,body.rd .app{grid-template-columns:minmax(0,1fr)!important;max-width:1280px;padding:0 max(4vw,16px) 40px}
+.rail,#reader{display:none!important}
 </style><style id="almanac">
 :root,:root[data-theme]{--bg:#111a2b;--ink:#d6dbe4;--mut:#8792a6;--zone:#162136;--deep:#0c1320;--line:#27334a;--co:#3b5378;--co2:#9fb3d1;--star:#c9b47e;--ok:#8fb08a;--hot:#22324d}
 body{font-family:"Times New Roman",Times,serif;font-size:17px}
@@ -320,7 +322,7 @@ let done=LS('dpdone','{}'),po=new Set(LS('dpopen','[]'));
 let cur=null,tab='think',step=0,timer=null;
 const D={E:'Easy',M:'Medium',H:'Hard'};
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const wide=()=>matchMedia('(min-width:1001px)').matches;
+const wide=()=>false; // single-column layout like the search chapter: explanations open inline
 document.getElementById('sel').innerHTML=P.filter(p=>p.cue).map((p,i,a)=>(i===0||a[i-1].fam!==p.fam?`<tr class="fr"><td colspan="2">${esc(p.fam)}</td></tr>`:'')+`<tr><td>${esc(p.cue)}</td><td><a href="#p-${p.id}" data-go="${p.id}"><span class="tag">${p.id}</span>${esc(p.name)}</a></td></tr>`).join('');
 const para=t=>{let h='',list=null;const close=()=>{if(list){h+=`</${list}>`;list=null}};
  for(const raw of t.split('\n')){const l=raw.trim();if(!l){close();continue}
